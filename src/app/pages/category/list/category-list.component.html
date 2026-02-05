@@ -1,0 +1,73 @@
+<section class="category-page">
+    <header class="page-heading">
+        <div>
+            <h1>Danh sách danh mục</h1>
+        </div>
+        <div class="toolbar-actions">
+            <button
+                pButton
+                pRipple
+                label="Thêm danh mục"
+                icon="pi pi-plus"
+                class="btn-primary"
+                [routerLink]="['/category/create']"
+            ></button>
+            <button pButton pRipple label="Import" icon="pi pi-upload" class="btn-outline"></button>
+            <button pButton pRipple label="Export" icon="pi pi-download" class="btn-outline"></button>
+        </div>
+    </header>
+
+    <div class="main-layout">
+        <app-sidebar></app-sidebar>
+        <section class="table-column">
+            <p-confirmDialog header="Xác nhận" icon="pi pi-exclamation-triangle"></p-confirmDialog>
+
+            <div class="table-card">
+    <p-treeTable 
+        [value]="categoryTree" 
+        [scrollable]="true" 
+        scrollHeight="600px"
+        class="custom-table"
+    >
+        <ng-template pTemplate="header">
+            <tr>
+                <th style="width: 25%">Tên danh mục</th>
+                <th style="width: 15%">Mã danh mục</th>
+                <th style="width: 10%; text-align: center;">Cấp</th>
+                <th style="width: 10%; text-align: center;">Thứ tự</th>
+                <th style="width: 15%; text-align: center;">Trạng thái</th>
+                <th style="width: 15%; text-align: center;">Ngày tạo</th>
+                <th style="width: 10%; text-align: center;">Hành động</th>
+            </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowNode let-rowData="rowData">
+            <tr>
+                <td style="width: 25%">
+                    <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                    <a [routerLink]="['/category/detail', rowData.code]" class="detail-link">
+                        {{ rowData.name }}
+                    </a>
+                </td>
+                <td style="width: 15%">{{ rowData.code }}</td>
+                <td style="width: 10%; text-align: center;">{{ rowData.level }}</td>
+                <td style="width: 10%; text-align: center;">{{ rowData.order }}</td>
+                <td style="width: 15%; text-align: center;">
+                    <span class="status-badge" [ngClass]="getStatusClass(rowData.status)">
+                        {{ rowData.status }}
+                    </span>
+                </td>
+                <td style="width: 15%; text-align: center;">{{ rowData.created }}</td>
+                <td style="width: 10%; text-align: center;" class="action-column">
+                    <div class="flex justify-content-center gap-2">
+                        <button pButton icon="pi pi-pencil" class="action-btn edit" [routerLink]="['/category/edit', rowData.code]"></button>
+                        <button pButton icon="pi pi-trash" class="action-btn delete" (click)="confirmDelete(rowData.code)"></button>
+                    </div>
+                </td>
+            </tr>
+        </ng-template>
+    </p-treeTable>
+</div>
+        </section>
+    </div>
+</section>

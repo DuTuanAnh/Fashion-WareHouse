@@ -1,0 +1,166 @@
+<section class="product-detail" *ngIf="product">
+    <header class="detail-header">
+        <div>
+            <p class="eyebrow">Sản phẩm &gt; Chi tiết</p>
+            <h1>Chi tiết sản phẩm</h1>
+        </div>
+        <div class="action-bar">
+            <button pButton type="button" label="Quay lại" icon="pi pi-angle-left" class="btn-outline" (click)="goBack()"></button>
+        </div>
+    </header>
+
+    <section class="section-card section-card--basic">
+        <div class="section-title-section">
+            <div class="section-title">Thông tin cơ bản</div>
+        </div>
+        <div class="columns columns--fixed">
+            <div class="column column--left">
+                <article class="field-row">
+                    <span class="field-label">Mã sản phẩm</span>
+                    <span class="value-pill value-pill--short">{{ product.sku }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Tên sản phẩm</span>
+                    <span class="value-pill value-pill--long">{{ product.name }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Đường dẫn SLUG</span>
+                    <span class="value-pill value-pill--long">{{ slugValue }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Danh mục</span>
+                    <span class="value-pill value-pill--medium">{{ product.category }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Thương hiệu</span>
+                    <span class="value-pill value-pill--medium">{{ product.brand }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Xuất xứ</span>
+                    <span class="value-pill value-pill--short">{{ originCountry }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Thẻ hiển thị</span>
+                    <span class="badge badge--small">{{ featureTag }}</span>
+                </article>
+            </div>
+
+            <div class="column column--right">
+                <article class="field-row">
+                    <span class="field-label">Giá hiện tại</span>
+                    <span class="value-pill value-pill--short value-pill--numeric">{{ formatCurrency(product.price) }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Giá gốc</span>
+                    <span class="value-pill value-pill--short value-pill--numeric">{{ formatCurrency(originalPrice) }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Giảm giá (%)</span>
+                    <span class="value-pill value-pill--short value-pill--numeric">{{ discountPercent }}%</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Tồn kho</span>
+                    <span class="value-text">{{ product.stock }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Trạng thái</span>
+                    <span class="status-toggle" [ngClass]="getStatusClass(product.status)">
+                        <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                        <span class="status-label">{{ product.status }}</span>
+                    </span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Thứ tự hiển thị</span>
+                    <span class="value-text">{{ displayOrder }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Số lượng đã bán</span>
+                    <span class="value-text">{{ product.sold }}</span>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card section-card--secondary">
+        <div class="section-title">Thuộc tính & Chính sách</div>
+        <div class="columns columns--fixed">
+            <div class="column column--left">
+                <article class="field-row">
+                    <span class="field-label">Màu sắc</span>
+                    <span class="tag-row">
+                        <span class="tag-pill" *ngFor="let color of colorTags">{{ color }}</span>
+                    </span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Sizes</span>
+                    <span class="tag-row">
+                        <span class="tag-pill" *ngFor="let size of sizeTags">{{ size }}</span>
+                    </span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Số ngày đổi trả</span>
+                    <span class="value-pill value-pill--short">{{ returnDays }} ngày</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Số ngày bảo hành</span>
+                    <span class="value-pill value-pill--short">{{ warrantyDays }} ngày</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Ghi chú chính sách</span>
+                    <span class="value-field multiline">{{ returnPolicy }}</span>
+                </article>
+            </div>
+            <div class="column column--right">
+                <div class="media-banner" [style.background-image]="'url(' + mediaBanner + ')'"></div>
+                <div class="thumbnail-row">
+                    <div class="thumbnail" *ngFor="let thumb of thumbnailImages">
+                        <div class="thumb-image" [style.background-image]="'url(' + thumb.url + ')'"></div>
+                        <span class="play-icon" *ngIf="thumb.isVideo"><i class="pi pi-play"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card section-card--secondary">
+        <div class="section-title">Hiệu suất & Nhật ký</div>
+        <div class="columns columns--fixed">
+            <div class="column column--left">
+                <article class="field-row">
+                    <span class="field-label">Đánh giá trung bình</span>
+                    <span class="stars">
+                        <i class="pi pi-star" *ngFor="let star of [1, 2, 3, 4, 5]; let idx = index" [class.active]="idx < filledStars"></i>
+                        <span class="rating-value">{{ averageRating.toFixed(1) }}</span>
+                    </span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Lượt đánh giá</span>
+                    <span class="value-text">{{ reviewCount }} lượt</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Trạng thái xóa</span>
+                    <span class="checkbox-field">
+                        <label class="checkbox">
+                            <input type="checkbox" [checked]="isDeleted" disabled />
+                            <span>Đã xóa mềm</span>
+                        </label>
+                    </span>
+                </article>
+            </div>
+            <div class="column column--right">
+                <article class="field-row">
+                    <span class="field-label">ID hệ thống</span>
+                    <span class="value-text">{{ systemId }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Thời điểm tạo</span>
+                    <span class="value-text">{{ product.created }}</span>
+                </article>
+                <article class="field-row">
+                    <span class="field-label">Cập nhật cuối</span>
+                    <span class="value-text">{{ updatedAt }}</span>
+                </article>
+            </div>
+        </div>
+    </section>
+</section>

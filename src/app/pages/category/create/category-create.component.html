@@ -1,0 +1,205 @@
+<section class="category-create">
+    <header class="detail-header">
+        <div>
+            <p class="eyebrow">Danh mục &gt; Tạo mới</p>
+            <h1>Thêm danh mục mới</h1>
+        </div>
+        <div class="action-bar">
+            <button pButton type="button" label="Quay lại" icon="pi pi-angle-left" class="btn-outline" (click)="goBack()"></button>
+            <button pButton type="button" label="Lưu" icon="pi pi-check" class="btn-save" (click)="saveCategory()"></button>
+            <button pButton type="button" label="Tải lại" icon="pi pi-replay" class="btn-reset" (click)="resetForm()"></button>
+        </div>
+    </header>
+
+    <div class="flat-box">
+        <div class="detail-body">
+            <div class="left-column">
+                <div class="section-heading">
+                    <span>Thông tin cơ bản</span>
+                </div>
+
+                <div class="field-row">
+                    <label>Mã danh mục</label>
+                    <input pInputText type="text" [(ngModel)]="form.code" placeholder="VD: CAT004" />
+                </div>
+
+                <div class="field-row">
+                    <label>Tên danh mục</label>
+                    <input pInputText type="text" [(ngModel)]="form.name" (ngModelChange)="onNameChange($event)" />
+                </div>
+
+                <div class="field-row">
+                    <label>Đường dẫn slug</label>
+                    <input pInputText type="text" [(ngModel)]="form.slug" />
+                </div>
+
+                <div class="field-row">
+                    <label>Danh mục cha</label>
+                    <p-select [options]="parentOptions" [(ngModel)]="form.parent" placeholder="Chọn danh mục"></p-select>
+                </div>
+
+                <div class="field-row">
+                    <label>Id hệ thống</label>
+                    <p-select
+                        [(ngModel)]="form.systemId"
+                        [options]="systemOptions"
+                        placeholder="Chọn hệ thống"
+                        class="compact-select"
+                    ></p-select>
+                </div>
+
+                <div class="field-row">
+                    <label>Cấp danh mục</label>
+                    <p-select
+                        [(ngModel)]="form.level"
+                        [options]="levelOptions"
+                        placeholder="Chọn cấp"
+                        class="compact-select"
+                    ></p-select>
+                </div>
+
+                <div class="horizontal-divider"></div>
+
+                <div class="section-heading">
+                    <span>Thông tin hệ thống</span>
+                </div>
+
+                <div class="field-row">
+                    <label>Người tạo</label>
+                    <input pInputText type="text" value="Admin" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Ngày tạo</label>
+                    <p-datepicker [(ngModel)]="form.createdAt" dateFormat="dd/mm/yy" [showIcon]="true"></p-datepicker>
+                </div>
+
+                <div class="field-row">
+                    <label>Người cập nhật</label>
+                    <input pInputText type="text" value="Admin" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Ngày cập nhật</label>
+                    <p-datepicker [(ngModel)]="form.updatedAt" dateFormat="dd/mm/yy" [showIcon]="true"></p-datepicker>
+                </div>
+            </div>
+
+            <div class="vertical-divider" aria-hidden="true"></div>
+
+            <div class="right-column">
+                <div class="media-heading">
+                    <span>Hình ảnh &amp; Trạng thái</span>
+                </div>
+
+                <input type="file" accept="image/*" #bannerInput hidden (change)="handleImageChange($event, 'banner')" />
+                <input type="file" accept="image/*" #previewOneInput hidden (change)="handleImageChange($event, 'preview1')" />
+                <input type="file" accept="image/*" #previewTwoInput hidden (change)="handleImageChange($event, 'preview2')" />
+
+                <div class="banner-row">
+                    <div
+                        class="upload-card banner-card"
+                        (click)="bannerInput.click()"
+                        [ngClass]="{ 'has-image': bannerPreview }"
+                        [style.background-image]="bannerPreview ? 'url(' + bannerPreview + ')' : 'none'"
+                    >
+                        <ng-container *ngIf="!bannerPreview">
+                            <i class="pi pi-upload upload-icon"></i>
+                            <span>Tải banner</span>
+                        </ng-container>
+                        <ng-container *ngIf="bannerPreview">
+                            <div class="media-actions">
+                                <button type="button" class="icon-btn change" (click)="bannerInput.click(); $event.stopPropagation()">
+                                    <i class="pi pi-pencil"></i>
+                                </button>
+                                <button type="button" class="icon-btn delete" (click)="clearImage('banner'); $event.stopPropagation()">
+                                    <i class="pi pi-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+
+                <div class="preview-row">
+                    <div
+                        class="upload-card square-card"
+                        (click)="previewOneInput.click()"
+                        [ngClass]="{ 'has-image': previewImageOne }"
+                        [style.background-image]="previewImageOne ? 'url(' + previewImageOne + ')' : 'none'"
+                    >
+                        <ng-container *ngIf="!previewImageOne">
+                            <i class="pi pi-upload upload-icon"></i>
+                            <span>Upload ảnh 1</span>
+                        </ng-container>
+                        <ng-container *ngIf="previewImageOne">
+                            <div class="media-actions">
+                                <button type="button" class="icon-btn change" (click)="previewOneInput.click(); $event.stopPropagation()">
+                                    <i class="pi pi-pencil"></i>
+                                </button>
+                                <button type="button" class="icon-btn delete" (click)="clearImage('preview1'); $event.stopPropagation()">
+                                    <i class="pi pi-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <div
+                        class="upload-card square-card"
+                        (click)="previewTwoInput.click()"
+                        [ngClass]="{ 'has-image': previewImageTwo }"
+                        [style.background-image]="previewImageTwo ? 'url(' + previewImageTwo + ')' : 'none'"
+                    >
+                        <ng-container *ngIf="!previewImageTwo">
+                            <i class="pi pi-upload upload-icon"></i>
+                            <span>Upload ảnh 2</span>
+                        </ng-container>
+                        <ng-container *ngIf="previewImageTwo">
+                            <div class="media-actions">
+                                <button type="button" class="icon-btn change" (click)="previewTwoInput.click(); $event.stopPropagation()">
+                                    <i class="pi pi-pencil"></i>
+                                </button>
+                                <button type="button" class="icon-btn delete" (click)="clearImage('preview2'); $event.stopPropagation()">
+                                    <i class="pi pi-trash"></i>
+                                </button>
+                            </div>
+                        </ng-container>
+                    </div>
+                </div>
+
+                <div class="status-order-row">
+                    <div class="status-block">
+                        <label>Trạng thái</label>
+                        <div class="toggle-row">
+                            <button
+                                class="toggle-switch"
+                                [ngClass]="{ on: form.status }"
+                                type="button"
+                                (click)="toggleStatus()"
+                            >
+                                <span class="thumb"></span>
+                            </button>
+                            <span class="toggle-label" [ngClass]="{ 'is-active': form.status, 'is-inactive': !form.status }">
+                                {{ form.status ? 'ACTIVE' : 'INACTIVE' }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="order-block">
+                        <label>Thứ tự hiển thị</label>
+                        <p-select
+                            [(ngModel)]="form.order"
+                            [options]="orderOptions"
+                            optionLabel="label"
+                            optionValue="value"
+                            placeholder="0"
+                            class="order-dropdown"
+                        ></p-select>
+                    </div>
+                </div>
+
+                <div class="description-block">
+                    <label>Mô tả</label>
+                    <textarea class="description-textarea" [(ngModel)]="form.description" rows="5" placeholder="Mô tả ngắn về danh mục"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

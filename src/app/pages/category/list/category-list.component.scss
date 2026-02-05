@@ -1,0 +1,163 @@
+.category-page {
+    padding: 2rem 2.5rem 3rem;
+    background: #f8fafc;
+    min-height: calc(100vh - 72px);
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+
+    .eyebrow {
+        color: #4b7d2b;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        font-size: 0.8rem;
+        margin-bottom: 0.25rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin: 0;
+        color: #1f2937;
+    }
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.toolbar-search {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    gap: 0.35rem;
+
+    input {
+        border: none;
+        background: transparent;
+        outline: none;
+        width: 220px;
+    }
+}
+
+.main-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.main-layout app-sidebar {
+    flex: 0 0 280px;
+    min-width: 280px;
+}
+
+.table-column {
+    flex: 1;
+    min-width: 420px;
+}
+
+.table-card {
+    width: 100%;
+    background: #fff;
+    border: 2px solid #d9e4bd;
+    border-radius: 24px;
+    padding: 1.25rem;
+}
+
+.data-panel {
+    width: 100%;
+    background: #fff;
+    border-radius: 24px;
+    padding: 1.25rem;
+    box-shadow: 0 16px 32px rgba(31, 41, 55, 0.12);
+    border: 2px solid #d9e4bd;
+}
+
+.btn-primary {
+    background: #10b981;
+    border: none;
+    color: #fff;
+    font-weight: 600;
+}
+
+.btn-outline {
+    background: #fff;
+    border: 1px solid #111827;
+    color: #111827;
+}
+
+.result-count {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #1f2937;
+    margin-bottom: 0.5rem;
+}
+
+.p-datatable {
+    border: none;
+    background: transparent;
+}
+
+.p-datatable table {
+    border-collapse: collapse;
+}
+
+.p-datatable thead th {
+    background: #c0d18a;
+    color: #0f172a;
+    font-weight: 700;
+    border-bottom: 2px solid #98b175;
+}
+
+.p-datatable tbody td {
+    border-bottom: 1px solid #e5e7eb;
+    vertical-align: middle;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #047857;
+}
+
+.status-inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn.edit {
+    background: #111827;
+    color: #fff;
+}
+
+.action-btn.delete {
+    background: #fff;
+    border: 1px solid #f87171;
+    color: #b91c1c;
+}

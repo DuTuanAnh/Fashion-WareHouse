@@ -1,0 +1,323 @@
+<section class="product-create">
+    <p-toast></p-toast>
+
+    <header class="detail-header">
+        <div>
+            <p class="eyebrow">Sản phẩm &gt; Thêm mới</p>
+            <h1>Thêm mới sản phẩm</h1>
+        </div>
+
+        <div class="action-bar">
+            <button
+                pButton
+                type="button"
+                label="Hủy bỏ"
+                icon="pi pi-times"
+                class="btn-outline"
+                (click)="cancel()"
+            ></button>
+
+            <button
+                pButton
+                type="button"
+                label="Lưu"
+                icon="pi pi-check"
+                class="btn-save"
+                (click)="saveProduct()"
+            ></button>
+        </div>
+    </header>
+
+    <ng-container *ngIf="loaded">
+        <section class="section-card section-card--basic">
+            <div class="section-title-section">
+                <div class="section-title">Thông tin cơ bản</div>
+            </div>
+
+            <div class="columns columns--fixed">
+                <div class="column column--left">
+                    <article class="field-row">
+                        <span class="field-label">Mã sản phẩm</span>
+                        <input pInputText class="field-input" [(ngModel)]="form.sku" placeholder="Nhập mã sản phẩm" />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Tên sản phẩm</span>
+                        <input pInputText class="field-input" [(ngModel)]="form.name" placeholder="Nhập tên sản phẩm" />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Đường dẫn SLUG</span>
+                        <input pInputText class="field-input" [value]="slugValue" readonly placeholder="Tự động cập nhật" />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Danh mục</span>
+                        <p-select [options]="categoryOptions" [(ngModel)]="form.category" class="field-input" placeholder="Chọn danh mục"></p-select>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Thương hiệu</span>
+                        <p-select [options]="brandOptions"  optionLabel="label" optionValue="value" [(ngModel)]="form.brand" class="field-input" placeholder="Chọn thương hiệu"></p-select>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Xuất xứ</span>
+                        <p-select [options]="manufactureOptions" optionLabel="label" optionValue="value"  [(ngModel)]="form.manufacture" class="field-input" placeholder="Chọn xuất xứ"></p-select>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Thẻ hiển thị</span>
+                        <p-select
+                            [options]="featureTagOptions"
+                            [(ngModel)]="form.featureTag"
+                            class="field-input"
+                        ></p-select>
+                    </article>
+                </div>
+
+                <div class="column column--right">
+                    <article class="field-row">
+                        <span class="field-label">Giá hiện tại</span>
+                        <input 
+                            pInputText
+                            type="number" 
+                            class="field-input" 
+                            [(ngModel)]="form.price" 
+                            placeholder="Nhập giá bán thực tế"
+                        />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Giá gốc</span>
+                        <div class="field-input" style="background-color: #f8f9fa; color: #333; font-weight: bold; text-align: right; border: 1px solid #ced4da; padding: 0.5rem;">
+                            {{ formatCurrency(originalPrice) }}
+                        </div>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Giảm giá (%)</span>
+                        <input 
+                            pInputText
+                            type="number" 
+                            class="field-input" 
+                            [(ngModel)]="form.discountInput" 
+                            (ngModelChange)="form.discountInput = $event"
+                            min="0" 
+                            max="99"
+                            placeholder="Nhập %"
+                        />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Tồn kho</span>
+                        <input
+                            pInputText
+                            type="number"
+                            min="0"
+                            class="field-input value-input-number"
+                            [(ngModel)]="form.stock"
+                        />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Trạng thái</span>
+                        <button
+                            type="button"
+                            class="status-toggle"
+                            [ngClass]="getStatusClass(form.status)"
+                            (click)="toggleStatus()"
+                        >
+                            <span class="toggle-track">
+                                <span class="toggle-thumb"></span>
+                            </span>
+                            <span class="status-label">{{ form.status }}</span>
+                        </button>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Thứ tự hiển thị</span>
+                        <input
+                            pInputText
+                            type="number"
+                            min="0"
+                            class="field-input value-input-number"
+                            [(ngModel)]="form.displayOrder"
+                        />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Số lượng đã bán</span>
+                        <input
+                            pInputText
+                            type="number"
+                            min="0"
+                            class="field-input value-input-number"
+                            [(ngModel)]="form.sold"
+                        />
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card section-card--secondary">
+            <div class="section-title-section">
+                <div class="section-title">Thuộc tính &amp; Chính sách</div>
+            </div>
+
+            <div class="columns columns--fixed">
+                <div class="column column--left">
+                    <article class="field-row">
+                        <span class="field-label">Màu sắc</span>
+                        <p-select [options]="colorOptions" [(ngModel)]="form.color" class="field-input" placeholder="Chọn màu sắc"></p-select>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Sizes</span>
+                        <p-select [options]="sizeOptions" [filter]="true" [(ngModel)]="form.size" class="field-input" placeholder="Chọn size"></p-select>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Số ngày đổi trả</span>
+                        <input
+                            pInputText
+                            type="number"
+                            min="0"
+                            class="field-input value-input-number"
+                            [(ngModel)]="form.returnDays"
+                        />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Số ngày bảo hành</span>
+                        <input
+                            pInputText
+                            type="number"
+                            min="0"
+                            class="field-input value-input-number"
+                            [(ngModel)]="form.warrantyDays"
+                        />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Ghi chú chính sách</span>
+                        <textarea class="value-field multiline" [(ngModel)]="form.returnPolicy" placeholder="Nhập ghi chú..."></textarea>
+                    </article>
+                </div>
+
+               <div class="column column--right">
+                    <input type="file" hidden #bannerInput (change)="uploadImage($event, 'banner')" />
+                    <div class="media-banner upload-card"
+                        [ngClass]="{ 'has-image': form.image }"
+                        [style.background-image]="form.image ? 'url(' + form.image + ')' : 'none'"
+                        (click)="!form.image && bannerInput.click()"
+                        style="position: relative;"> <ng-container *ngIf="!form.image">
+                            <i class="pi pi-upload upload-icon"></i>
+                            <span>Tải banner</span>
+                        </ng-container>
+
+                        <div class="media-actions" *ngIf="form.image">
+                            <button type="button" class="icon-btn edit" (click)="bannerInput.click(); $event.stopPropagation()">
+                                <i class="pi pi-pencil"></i>
+                            </button>
+                            <button type="button" class="icon-btn delete" (click)="removeImage('banner'); $event.stopPropagation()">
+                                <i class="pi pi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="thumbnail-row">
+                        <div class="thumbnail" *ngFor="let t of [0, 1, 2]; let i = index" 
+                            (click)="(!form.thumbnails || !form.thumbnails[i]) && thumbInput.click()" 
+                            style="width: 80px; height: 80px; border: 1px dashed #ccc; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+            
+                            <input type="file" #thumbInput hidden (change)="uploadImage($event, 'thumb', i)" />
+
+                            <div *ngIf="form.thumbnails && form.thumbnails[i]" 
+                                class="thumb-image"
+                                [style.background-image]="'url(' + form.thumbnails[i] + ')'"
+                                style="width: 100%; height: 100%; background-size: cover; background-position: center;">
+                
+                                <div class="media-actions mini">
+                                    <button type="button" class="icon-btn edit" (click)="thumbInput.click(); $event.stopPropagation()">
+                                        <i class="pi pi-pencil"></i>
+                                    </button>
+                                    <button type="button" class="icon-btn delete" (click)="removeImage('thumb', i); $event.stopPropagation()">
+                                        <i class="pi pi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <span class="play-icon" *ngIf="!form.thumbnails || !form.thumbnails[i]">
+                                <i class="pi pi-upload"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card section-card--secondary">
+            <div class="columns columns--fixed">
+                <div class="column column--left">
+                    <article class="field-row">
+                        <span class="field-label">Đánh giá trung bình</span>
+                        <div class="rating-control" style="display: flex; align-items: center; gap: 10px;">
+                            <span class="stars" style="display: flex; gap: 2px;">
+                                <i *ngFor="let star of [1, 2, 3, 4, 5]; let idx = index"
+                                class="pi"
+                                [ngClass]="{
+                                    'pi-star-fill': (form.averageRating || 0) > idx,
+                                    'pi-star': (form.averageRating || 0) <= idx
+                                }"
+                                style="color: #facc15; font-size: 14px;">
+                                </i>
+                                <span class="rating-value" style="margin-left: 5px; font-size: 13px; color: #666;">
+                                    {{ (form.averageRating || 0) | number:'1.1-1' }}
+                                </span>
+                            </span>
+        
+                            <input
+                                pInputText
+                                type="number"
+                                min="0"
+                                max="5"
+                                step="0.1"
+                                class="field-input value-input-number rating-input"
+                                [(ngModel)]="form.averageRating"
+                                style="width: 80px;"
+                            />
+                        </div>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Lượt đánh giá</span>
+                        <input pInputText type="number" class="field-input value-input-number" [(ngModel)]="form.reviewCount" />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Trạng thái xóa</span>
+                        <label><input type="checkbox" [(ngModel)]="form.isDeleted" /> Xóa mềm</label>
+                    </article>
+                </div>
+
+                <div class="column column--right">
+                    <article class="field-row">
+                        <span class="field-label">ID hệ thống</span>
+                        <input pInputText class="field-input" [(ngModel)]="form.systemId" placeholder="Nhập ID hệ thống" />
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Thời điểm tạo</span>
+                        <p-datepicker [(ngModel)]="form.created" class="field-input" dateFormat="dd/mm/yy" [showIcon]="true" appendTo="body"></p-datepicker>
+                    </article>
+
+                    <article class="field-row">
+                        <span class="field-label">Cập nhật cuối</span>
+                        <p-datepicker [(ngModel)]="form.updated" class="field-input" dateFormat="dd/mm/yy"  [showIcon]="true" appendTo="body"></p-datepicker>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </ng-container>
+</section>

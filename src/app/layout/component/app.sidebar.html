@@ -1,0 +1,113 @@
+<div class="layout-sidebar" [class.category-active]="isCategoryRoute">
+    <ng-container *ngIf="customSidebar; else defaultFilters">
+        <ng-container *ngTemplateOutlet="customSidebar"></ng-container>
+    </ng-container>
+
+    <ng-template #defaultFilters>
+    <div class="filter-card">
+        <div class="filter-heading">Bộ lọc danh mục</div>
+
+        <div class="panel-group">
+            <div class="panel-title">Tìm kiếm</div>
+            <p-inputGroup>
+                <span class="p-inputgroup-addon"><i class="pi pi-search"></i></span>
+                    <input pInputText placeholder="Mã / tên danh mục" [(ngModel)]="filterService.filters.search" />
+            </p-inputGroup>
+        </div>
+
+        <div class="panel-group">
+            <div class="panel-title">Danh mục cha</div>
+            <p-inputGroup>
+                <span class="p-inputgroup-addon"><i class="pi pi-sitemap"></i></span>
+                <p-select
+                    [options]="filterService.parentOptions"
+                    optionLabel="label"
+                    optionValue="value"
+                    [(ngModel)]="filterService.filters.parent"
+                ></p-select>
+            </p-inputGroup>
+        </div>
+
+        <div class="panel-group">
+            <div class="panel-title">Cấp danh mục</div>
+            <p-inputGroup>
+                <span class="p-inputgroup-addon"><i class="pi pi-th-large"></i></span>
+                <p-select
+                    [options]="filterService.levelOptions"
+                    optionLabel="label"
+                    optionValue="value"
+                    [(ngModel)]="filterService.filters.level"
+                ></p-select>
+            </p-inputGroup>
+        </div>
+
+        <div class="panel-group">
+            <div class="panel-title">Trạng thái</div>
+            <div class="status-group">
+                <div class="status-row" *ngFor="let option of filterService.statusOptions">
+                    <p-radioButton
+                        name="statusGroup"
+                        [value]="option.value"
+                        [(ngModel)]="filterService.filters.status"
+                        [inputId]="option.value"
+                    ></p-radioButton>
+                    <label [for]="option.value">{{ option.label }}</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-group">
+            <div class="panel-title">Thời gian tạo</div>
+            <div class="time-mode">
+                <div class="time-row">
+                    <p-radioButton
+                        name="timeModeGroup"
+                        [value]="'all'"
+                        [(ngModel)]="filterService.filters.timeMode"
+                        inputId="sidebar-all"
+                    ></p-radioButton>
+                    <label for="sidebar-all">Toàn thời gian</label>
+                </div>
+                <div class="time-row">
+                    <p-radioButton
+                        name="timeModeGroup"
+                        [value]="'custom'"
+                        [(ngModel)]="filterService.filters.timeMode"
+                        inputId="sidebar-custom"
+                    ></p-radioButton>
+                    <label for="sidebar-custom">Tùy chỉnh</label>
+                </div>
+            </div>
+
+            <div class="date-range" *ngIf="filterService.filters.timeMode === 'custom'">
+                <p-inputGroup class="date-input">
+                    <span class="p-inputgroup-addon"><i class="pi pi-calendar"></i></span>
+                    <p-datepicker
+                        [(ngModel)]="filterService.filters.startDate"
+                        dateFormat="dd/mm/yy"
+                        placeholder="Từ"
+                        showIcon="false"
+                    ></p-datepicker>
+                </p-inputGroup>
+
+                <span class="range-separator">—</span>
+
+                <p-inputGroup class="date-input">
+                    <span class="p-inputgroup-addon"><i class="pi pi-calendar"></i></span>
+                    <p-datepicker
+                        [(ngModel)]="filterService.filters.endDate"
+                        dateFormat="dd/mm/yy"
+                        placeholder="Đến"
+                        showIcon="false"
+                    ></p-datepicker>
+                </p-inputGroup>
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button pButton type="button" label="Áp dụng" class="btn-green" (click)="applyFilters()"></button>
+            <button pButton type="button" label="Đặt lại bộ lọc" class="btn-ghost" (click)="resetFilters()"></button>
+        </div>
+    </div>
+    </ng-template>
+</div>

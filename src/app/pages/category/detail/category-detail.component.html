@@ -1,0 +1,125 @@
+<section class="category-edit" *ngIf="category">
+    <header class="detail-header">
+        <div>
+            <p class="eyebrow">Danh mục &gt; Chi tiết</p>
+            <h1>Chi tiết danh mục</h1>
+        </div>
+        <div class="action-bar">
+            <button pButton type="button" label="Quay lại" icon="pi pi-angle-left" class="btn-outline" (click)="goBack()"></button>
+        </div>
+    </header>
+
+    <div class="flat-box">
+        <div class="detail-body">
+            <div class="left-column">
+                <div class="section-heading">
+                    <span>Thông tin cơ bản</span>
+                </div>
+
+                <div class="field-row">
+                    <label>Mã danh mục</label>
+                    <input pInputText type="text" [value]="category.code" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Tên danh mục</label>
+                    <input pInputText type="text" [value]="category.name" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Đường dẫn slug</label>
+                    <input pInputText type="text" [value]="slug(category.name)" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Danh mục cha</label>
+                    <input pInputText type="text" [value]="category.parent" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Id hệ thống</label>
+                    <input pInputText type="text" [value]="category.order" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Cấp danh mục</label>
+                    <input pInputText type="text" [value]="category.level" disabled />
+                </div>
+
+                <div class="horizontal-divider"></div>
+
+                <div class="section-heading">
+                    <span>Thông tin hệ thống</span>
+                </div>
+
+                <div class="field-row">
+                    <label>Người tạo</label>
+                    <input pInputText type="text" value="Admin" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Ngày tạo</label>
+                    <input pInputText type="text" [value]="category.created" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Người cập nhật</label>
+                    <input pInputText type="text" value="Admin" disabled />
+                </div>
+
+                <div class="field-row">
+                    <label>Ngày cập nhật</label>
+                    <input pInputText type="text" [value]="category.created" disabled />
+                </div>
+            </div>
+
+            <div class="vertical-divider" aria-hidden="true"></div>
+
+            <div class="right-column">
+                <div class="media-heading">
+                    <span>Hình ảnh &amp; Trạng thái</span>
+                </div>
+
+                <div class="banner-row">
+                    <div class="upload-card banner-card has-image"
+                         style="background-image: url('/assets/images/banner.png')">
+                    </div>
+                </div>
+
+                <div class="preview-row">
+                    <div class="upload-card square-card has-image"
+                         style="background-image: url('/assets/images/Anh1.png')">
+                    </div>
+                    <div class="upload-card square-card has-image"
+                         style="background-image: url('/assets/images/Anh2.png')">
+                    </div>
+                </div>
+
+                <div class="status-order-row">
+                    <div class="status-block">
+                        <label>Trạng thái</label>
+                        <div class="toggle-row">
+                            <div class="toggle-switch" [class.on]="category.status === 'Active'" aria-hidden="true">
+                                <span class="thumb"></span>
+                            </div>
+                            <span class="toggle-label" 
+                                  [class.is-active]="category.status === 'Active'"
+                                  [class.is-inactive]="category.status === 'Inactive'">
+                                {{ category.status }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="order-block">
+                        <label>Thứ tự hiển thị</label>
+                        <span class="order-value">{{ category.order }}</span>
+                    </div>
+                </div>
+
+                <div class="description-block">
+                    <label>Mô tả</label>
+                    <textarea readonly class="description-textarea detail-description" rows="5" [value]="descriptionText"></textarea>
+                </div>
+            </div> 
+        </div> 
+    </div> 
+</section>

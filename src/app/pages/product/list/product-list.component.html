@@ -1,0 +1,207 @@
+<section class="product-page">
+    <header class="page-heading">
+        <div>
+            <h1>Danh sách sản phẩm</h1>
+        </div>
+        <div class="toolbar-actions">
+            <button pButton pRipple label="Thêm sản phẩm" class="btn-primary" icon="pi pi-plus" [routerLink]="['/product/create']"></button>
+            <button pButton pRipple label="Import" class="btn-outline" icon="pi pi-upload"></button>
+            <button pButton pRipple label="Export" class="btn-outline" icon="pi pi-download"></button>
+        </div>
+    </header>
+
+    <div class="main-layout align-top">
+        <aside class="filter-panel">
+            <app-sidebar>
+                <ng-template #sidebarContent>
+            <div class="filter-card">
+                <div class="filter-heading">Bộ lọc sản phẩm</div>
+
+                <div class="filter-group">
+                    <label>Tìm kiếm</label>
+                            <p-inputGroup>
+                                <span class="p-inputgroup-addon">
+                                    <i class="pi pi-search"></i>
+                                </span>
+                        <input
+                            type="text"
+                            pInputText
+                                    placeholder="Tìm tên sản phẩm"
+                            [(ngModel)]="filters.search"
+                        />
+                            </p-inputGroup>
+                </div>
+
+                <div class="filter-group">
+                    <label>Danh mục</label>
+                    <p-inputGroup>
+                        <span class="p-inputgroup-addon"><i class="pi pi-sitemap"></i></span>
+                        <p-select 
+                            [(ngModel)]="filters.categoryId" 
+                            [options]="categoryOptions" 
+                            placeholder="Chọn danh mục"
+                            appendTo="body"> 
+                        </p-select>
+                    </p-inputGroup>
+                </div>
+
+                <div class="filter-group">
+                    <label>Màu sắc</label>
+                    <p-inputGroup>
+                        <span class="p-inputgroup-addon"><i class="pi pi-palette"></i></span>
+                        <p-select 
+                            [(ngModel)]="filters.color" 
+                            [options]="colorOptions" 
+                            placeholder="Chọn màu"
+                            appendTo="body">
+                        </p-select>
+                    </p-inputGroup>
+                </div>
+
+                <div class="filter-group">
+                    <label>Size</label>
+                    <p-inputGroup>
+                        <span class="p-inputgroup-addon"><i class="pi pi-sort-alt"></i></span>
+                        <p-select 
+                            [(ngModel)]="filters.size" 
+                            [options]="sizeOptions" 
+                            placeholder="Chọn size"
+                            appendTo="body">
+                        </p-select>
+                    </p-inputGroup>
+                </div>
+
+                <div class="filter-group">
+                    <label>Thương hiệu</label>
+                      <p-inputGroup>
+                        <span class="p-inputgroup-addon"><i class="pi pi-sort-alt"></i></span>
+                        <p-select 
+                            [(ngModel)]="filters.brand" 
+                            [options]="brandOptions" 
+                            placeholder="Chọn thương hiệu"
+                            appendTo="body">
+                        </p-select>
+                    </p-inputGroup>
+                </div>
+
+                <div class="filter-group">
+                    <label>Tồn kho</label>
+                    <div class="stock-radios">
+                        <label class="radio-item">
+                            <input type="radio" name="stock" [value]="'all'" [(ngModel)]="filters.stock" />
+                            <span>Tất cả</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="stock" [value]="'in'" [(ngModel)]="filters.stock" />
+                            <span>Còn hàng</span>
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="stock" [value]="'out'" [(ngModel)]="filters.stock" />
+                            <span>Hết hàng</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Thời gian tạo</label>
+                    <div class="date-row">
+                        <p-datepicker [(ngModel)]="filters.startDate" placeholder="Từ"></p-datepicker>
+                        <span class="range-separator">—</span>
+                        <p-datepicker [(ngModel)]="filters.endDate" placeholder="Đến"></p-datepicker>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button pButton label="Áp dụng" class="btn-green" (click)="applyFilters()"></button>
+                    <button pButton label="Đặt lại bộ lọc" class="btn-ghost" (click)="resetFilters()"></button>
+                </div>
+            </div>
+                </ng-template>
+            </app-sidebar>
+        </aside>
+
+        <section class="table-column flex-grow-1">
+            <p-toast></p-toast>
+            <p-confirmDialog></p-confirmDialog>
+            <div class="content-card">
+                <div class="table-wrapper">
+                    <p-table
+                        [value]="filteredProducts"
+                        [(selection)]="selectedProducts"
+                        dataKey="id"
+                        class="p-datatable-sm"
+                        selectionMode="multiple"
+                    >
+                        <ng-template pTemplate="header">
+                            <tr>
+                                <th class="checkbox-column">
+                                    <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                                </th>
+                                <th class="image-column">Ảnh</th>
+                                <th>Mã sản phẩm</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá bán</th>
+                                <th>Tồn kho</th>
+                                <th>Đã bán</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày tạo</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="body" let-product>
+                            <tr>
+                                <td>
+                                    <p-tableCheckbox [value]="product"></p-tableCheckbox>
+                                </td>
+                                <td class="image-column">
+                                    <a [routerLink]="['/product/detail', product.id]">
+                                    <img [src]="product.image" [alt]="product.name" />
+                                    </a>
+                                </td>
+                                <td>{{ product.sku }}</td>
+                                <td>
+                                    <a class="detail-link" [routerLink]="['/product/detail', product.id]">
+                                        {{ product.name }}
+                                    </a>
+                                </td>
+                                <td>{{ product.category }}</td>
+                                <td>{{ formatCurrency(product.price) }}</td>
+                                <td>{{ product.stock }}</td>
+                                <td>{{ product.sold }}</td>
+                                <td>
+                                    <p-tag
+                                        [value]="product.status"
+                                        [severity]="product.status === 'Active' ? 'success' : 'danger'"
+                                    ></p-tag>
+                                </td>
+                                <td>{{ product.created }}</td>
+                                <td class="action-column">
+                                    <button
+                                        pButton
+                                        type="button"
+                                        icon="pi pi-pencil"
+                                        class="action-btn edit"
+                                        [routerLink]="['/product/edit', product.id]"
+                                    ></button>
+                                    <button
+                                        pButton
+                                        type="button"
+                                        icon="pi pi-trash"
+                                        class="action-btn delete"
+                                        (click)="confirmDelete(product)"
+                                    ></button>
+                                </td>
+                            </tr>
+                        </ng-template>
+                        <ng-template pTemplate="emptymessage">
+                            <tr>
+                                <td colspan="11" class="text-center">Không tìm thấy sản phẩm nào.</td>
+                            </tr>
+                        </ng-template>
+                    </p-table>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
